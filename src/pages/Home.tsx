@@ -3,6 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 // --- DATA ---
+const heroVideos = [
+  "/welding.mp4",
+];
+
 const solutions = [
   {
     title: "Robotic Automation",
@@ -134,6 +138,9 @@ const row2 = logos.slice(9, 18);
 // --- MAIN COMPONENT ---
 export default function App() {
   const [scrollY, setScrollY] = useState(0);
+  
+  // Video Slider State
+  const [currentVideo, setCurrentVideo] = useState(0);
 
   const [openForm, setOpenForm] = useState(false);
   const [quoteFormData, setQuoteFormData] = useState({
@@ -157,6 +164,14 @@ export default function App() {
   const [isSending, setIsSending] = useState(false);
 
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+  // Auto-slide video timer (Wait 30 seconds, then slide perfectly)
+  useEffect(() => {
+    const videoInterval = setInterval(() => {
+      setCurrentVideo((prev) => (prev + 1) % heroVideos.length);
+    }, 30000); // 30000ms = 30 seconds
+    return () => clearInterval(videoInterval);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -276,22 +291,32 @@ export default function App() {
       {/* 1. HERO SECTION */}
       <section className="relative h-screen overflow-hidden bg-black">
         
-        {/* SINGLE PARALLAX VIDEO BACKGROUND */}
+        {/* SMOOTH CSS VIDEO SLIDER */}
         <div 
           className="absolute inset-0 w-full h-full overflow-hidden"
           style={{ transform: `translateY(${scrollY * 0.4}px)` }}
         >
-          <video
-            src="/welding.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-full object-cover"
-          />
+          {heroVideos.map((vid, idx) => (
+            <div
+              key={idx}
+              className="absolute inset-0 w-full h-full transition-transform duration-1000 ease-in-out"
+              style={{
+                transform: `translateX(${(idx - currentVideo) * 100}%)`,
+              }}
+            >
+              <video
+                src={vid}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
         </div>
 
-        {/* HERO TEXT */}
+        {/* HERO TEXT (PERFECTLY ALIGNED LEFT, NO BLACK OVERLAY) */}
         <div className="relative z-10 h-full flex items-center drop-shadow-[0_4px_4px_rgba(0,0,0,0.8)]">
           <motion.div
             initial={{ x: -200, opacity: 0 }}
@@ -626,7 +651,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 5. CLIENT LOGOS GALLERY */}
+      {/* 5. CLIENT LOGOS GALLERY (MOVED HERE) */}
       <section className="py-16 md:py-24 bg-white border-b border-gray-100 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 mb-12">
           <h2 className="text-center text-3xl md:text-4xl font-black text-gray-900 uppercase tracking-tight">
