@@ -140,7 +140,7 @@ export default function App() {
   const [scrollY, setScrollY] = useState(0);
   
   // Video Slider State
-  const [currentVideo, setCurrentVideo] = useState(0);
+  const [currentVideo] = useState(0);
 
   const [openForm, setOpenForm] = useState(false);
   const [quoteFormData, setQuoteFormData] = useState({
