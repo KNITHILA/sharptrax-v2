@@ -165,14 +165,7 @@ export default function App() {
 
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
-  // Auto-slide video timer (Wait 30 seconds, then slide perfectly)
-  useEffect(() => {
-    const videoInterval = setInterval(() => {
-      setCurrentVideo((prev) => (prev + 1) % heroVideos.length);
-    }, 30000); // 30000ms = 30 seconds
-    return () => clearInterval(videoInterval);
-  }, []);
-
+  // Auto-slide video timer (Wait 30 seconds, then slide perfectly
   useEffect(() => {
     const handleScroll = () => {
       setScrollY(window.scrollY);
